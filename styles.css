@@ -1,0 +1,29 @@
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f8fa;color:#111}
+.topo{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.5px}
+.logo-box{background:#000;border:2px solid #00BFFF;border-radius:10px;padding:4px 8px;color:#fff;position:relative}
+.logo .check{color:#00BFFF}.logo-txt strong{color:#00BFFF}
+.usuario{font-size:14px;color:#cfefff}
+.abas{display:flex;gap:6px;overflow-x:auto;background:#111;padding:8px 12px;position:sticky;top:0;z-index:5}
+.abas button{background:transparent;color:#fff;border:1px solid #333;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;white-space:nowrap}
+.abas button.ativa{background:#00BFFF;color:#000;font-weight:800;border-color:#00BFFF}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:#000;color:#fff;border-radius:18px;padding:28px 22px;margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px);line-height:1.15}.hero h1 span{color:#00BFFF}
+.hero p{color:#d7eefc;font-size:17px;line-height:1.55;max-width:720px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:19px}.card p{color:#475569;line-height:1.5}
+.selo{display:inline-block;background:#e0f5ff;color:#0369a1;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin:2px 4px 2px 0}
+.btn{display:inline-block;background:#00BFFF;color:#000;font-weight:800;border:none;border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.sec{background:#000;color:#fff}.btn:disabled{opacity:.5}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;margin:6px 0 14px}
+label{font-weight:700}
+.progresso{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}.progresso i{display:block;height:100%;background:#00BFFF}
+.alt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:8px 0;font-size:16px;cursor:pointer}
+.alt.certa{border-color:#16a34a;background:#dcfce7}.alt.errada{border-color:#dc2626;background:#fee2e2}
+.coment{background:#f0f9ff;border-left:4px solid #00BFFF;padding:12px 14px;border-radius:8px;line-height:1.55}
+.topico{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #e2e8f0;padding:12px 0}
+footer{background:#000;color:#cbd5e1;text-align:center;padding:22px 16px;font-size:14px;line-height:1.6}
+@media(max-width:640px){main{padding:14px 12px 40px}.hero{padding:22px 16px}.abas button{padding:8px 13px;font-size:14px}}
+@media print{.topo,.abas,footer,.btn{display:none}body{background:#fff}}
