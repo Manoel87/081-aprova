@@ -67,3 +67,46 @@ function cadastrar(){const nome=document.getElementById('nome').value.trim(),ema
  store.set('usuario',{nome,email});usuario();ir('inicio')}
 function render(){usuario();({inicio,concursos,apostilas,simulados,plano,conta})[aba]()}
 render();
+// Tela de entrada: login / cadastro
+let modoAuth='entrar';
+function hashSenha(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return 'h'+h}
+function telaAuth(){
+ document.querySelector('.abas').style.display='none';
+ app.innerHTML=`<section class="hero" style="text-align:center">
+ <h1>081 <span>APROVA</span></h1>
+ <p>Estude de graça. Aprovação é o plano.<br>Plataforma gratuita criada pela <strong>081 Digital Studio</strong> pra quem quer estudar e não consegue pagar um cursinho.</p></section>
+ <div class="card" style="max-width:480px;margin:0 auto">
+ <div style="display:flex;gap:8px;margin-bottom:16px">
+ <button class="btn ${modoAuth==='entrar'?'':'sec'}" style="flex:1" onclick="modoAuth='entrar';telaAuth()">Entrar</button>
+ <button class="btn ${modoAuth==='cadastrar'?'':'sec'}" style="flex:1" onclick="modoAuth='cadastrar';telaAuth()">Cadastrar</button></div>
+ ${modoAuth==='cadastrar'?`<label>Nome completo</label><input id="auth-nome" autocomplete="name" placeholder="Seu nome">`:''}
+ <label>E-mail</label><input id="auth-email" type="email" autocomplete="email" placeholder="seu@email.com">
+ <label>Senha</label><input id="auth-senha" type="password" autocomplete="${modoAuth==='cadastrar'?'new-password':'current-password'}" placeholder="Sua senha">
+ <p id="auth-erro" style="color:#ff6b6b"></p>
+ <button class="btn" style="width:100%" onclick="${modoAuth==='cadastrar'?'fazerCadastro()':'fazerLogin()'}">${modoAuth==='cadastrar'?'Criar conta gratuita':'Entrar na plataforma'}</button>
+ <p style="font-size:.9em;opacity:.8">Cadastro 100% gratuito, sem mensalidade. Sua conta e seu progresso ficam salvos neste aparelho.</p>
+ </div>`;
+}
+function authErro(m){document.getElementById('auth-erro').textContent=m}
+function fazerCadastro(){
+ const nome=document.getElementById('auth-nome').value.trim(),email=document.getElementById('auth-email').value.trim().toLowerCase(),senha=document.getElementById('auth-senha').value;
+ if(!nome)return authErro('Informe seu nome.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErro('Informe um e-mail válido.');
+ if(senha.length<4)return authErro('A senha precisa de pelo menos 4 caracteres.');
+ const contas=store.get('contas',{});
+ if(contas[email])return authErro('Já existe cadastro com esse e-mail neste aparelho. Use Entrar.');
+ contas[email]={nome,senha:hashSenha(senha)};store.set('contas',contas);
+ store.set('usuario',{nome,email});entrarPlataforma();
+}
+function fazerLogin(){
+ const email=document.getElementById('auth-email').value.trim().toLowerCase(),senha=document.getElementById('auth-senha').value;
+ const contas=store.get('contas',{});
+ const c=contas[email];
+ if(!c)return authErro('Cadastro não encontrado neste aparelho. Toque em Cadastrar pra criar sua conta gratuita.');
+ if(c.senha!==hashSenha(senha))return authErro('Senha incorreta. Tente de novo.');
+ store.set('usuario',{nome:c.nome,email});entrarPlataforma();
+}
+function entrarPlataforma(){document.querySelector('.abas').style.display='';aba='inicio';render()}
+const _renderOriginal=render;
+render=function(){if(!store.get('usuario',null)){usuario();telaAuth();return}_renderOriginal()};
+render();
